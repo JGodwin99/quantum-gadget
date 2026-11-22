@@ -14,7 +14,7 @@ export function BrandsPage() {
             Partner Brands
           </h1>
           <p className="mt-1.5 text-sm sm:text-base text-[#667085]">
-            Explore hardware manufacturers stocked at GizmoHub with official warranty coverage.
+            Explore hardware manufacturers stocked at Quantum Gadgets with official warranty coverage.
           </p>
         </div>
 
@@ -68,7 +68,7 @@ export function BlogPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div>
           <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#101828]">
-            GizmoHub Journal
+            Quantum Gadgets Journal
           </h1>
           <p className="mt-1.5 text-sm sm:text-base text-[#667085]">
             Hardware guides, acoustic engineering explainers, and creator desk setup insights.
@@ -304,7 +304,7 @@ export function InfoPolicyPage({ pageKey }: { pageKey: string }) {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-6">
           <h1 className="font-display text-3xl font-bold text-[#101828]">Shipping Information</h1>
           <p className="text-sm sm:text-base text-[#475467]">
-            GizmoHub delivers exclusively within our verified active Cash on Delivery zones. All shipping fees and free-delivery thresholds are applied transparently at checkout.
+            Quantum Gadgets delivers exclusively within our verified active Cash on Delivery zones. All shipping fees and free-delivery thresholds are applied transparently at checkout.
           </p>
           <div className="bg-white border border-[#EAECF0] rounded-2xl overflow-hidden">
             <table className="w-full text-left text-sm">
@@ -376,16 +376,16 @@ export function InfoPolicyPage({ pageKey }: { pageKey: string }) {
       ],
     },
     about: {
-      title: 'About GizmoHub',
+      title: 'About Quantum Gadgets',
       sections: [
         {
           heading: 'Curated Consumer Electronics',
-          body: 'GizmoHub connects customers with tested audio equipment, titanium wearables, GaN power electronics, and creator camera gear backed by transparent local Cash on Delivery fulfillment.',
+          body: 'Quantum Gadgets connects customers with tested audio equipment, titanium wearables, GaN power electronics, and creator camera gear backed by transparent local Cash on Delivery fulfillment.',
         },
       ],
     },
     careers: {
-      title: 'Careers at GizmoHub',
+      title: 'Careers at Quantum Gadgets',
       sections: [
         {
           heading: 'Join Our Operations & Product Teams',
@@ -440,7 +440,7 @@ export function InfoPolicyPage({ pageKey }: { pageKey: string }) {
           onClick={() => navigate('/shop')}
           className="h-11 px-6 rounded-lg bg-[#155EEF] text-white text-sm font-semibold hover:bg-[#2563EB]"
         >
-          Browse GizmoHub Catalog
+          Browse Quantum Gadgets Catalog
         </button>
       </div>
     </div>

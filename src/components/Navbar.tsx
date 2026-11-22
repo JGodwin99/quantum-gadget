@@ -77,9 +77,16 @@ export function Navbar() {
               e.preventDefault();
               handleNav('/');
             }}
-            className="font-display text-xl font-bold tracking-tight text-[#050B18] whitespace-nowrap shrink-0"
+            aria-label="Quantum Gadgets home"
+            className="inline-flex items-center shrink-0 rounded focus-visible:outline-2 focus-visible:outline-[#155EEF]"
           >
-            Gizmo<span className="text-[#155EEF]">Hub</span>
+            <span className="relative block overflow-hidden h-9 w-[184px] sm:h-10 sm:w-[205px]">
+              <img
+                src="/assets/aistudio/Quantum_Gadgets_copy_506a7d8b.jpg"
+                alt="Quantum Gadgets — Innovative, Smart, Durable"
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[198%] max-w-none h-auto select-none"
+              />
+            </span>
           </a>
         </div>
 

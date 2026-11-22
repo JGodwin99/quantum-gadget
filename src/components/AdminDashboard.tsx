@@ -68,17 +68,17 @@ const TAB_LABELS: Record<AdminTab, string> = {
   zones: 'Delivery Zones & Settings',
 };
 
-const OPTIONAL_SUPABASE_SQL = `-- Optional GizmoHub SQL Migration (run in Supabase SQL Editor after review)
+const OPTIONAL_SUPABASE_SQL = `-- Optional Quantum Gadgets SQL Migration (run in Supabase SQL Editor after review)
 -- Creates store_settings, delivery_zones, and inventory_movements if missing
 
 create table if not exists public.store_settings (
   id uuid primary key default gen_random_uuid(),
-  store_name text not null default 'GizmoHub',
+  store_name text not null default 'Quantum Gadgets',
   currency text not null default 'USD',
   cod_enabled boolean not null default true,
   free_shipping_threshold numeric default 150,
   default_low_stock_threshold integer not null default 5,
-  support_email text not null default 'support@gizmohub.store',
+  support_email text not null default 'support@quantumgadgets.store',
   support_phone text not null default '+1 (800) 555-0194',
   updated_at timestamptz not null default now()
 );
@@ -126,7 +126,7 @@ create policy "Admin manage inventory_movements" on public.inventory_movements
   for all using (exists (select 1 from public.admins where user_id = auth.uid()));
 
 insert into public.store_settings (store_name, currency, cod_enabled, free_shipping_threshold)
-select 'GizmoHub', 'USD', true, 150
+select 'Quantum Gadgets', 'USD', true, 150
 where not exists (select 1 from public.store_settings);
 
 insert into public.delivery_zones (name, country, city, delivery_fee, free_shipping_threshold, estimated_delivery_days)
@@ -567,10 +567,14 @@ export function AdminDashboard() {
         <div className="w-full max-w-md bg-white rounded-2xl border border-[#EAECF0] p-8 space-y-6 shadow-2xl">
           <div className="flex items-center justify-between border-b border-[#EAECF0] pb-5">
             <div>
-              <span className="font-display text-xl font-bold tracking-tight text-[#050B18]">
-                Gizmo<span className="text-[#155EEF]">Hub</span>
+              <span className="relative block overflow-hidden h-8 w-[164px]">
+                <img
+                  src="/assets/aistudio/Quantum_Gadgets_copy_506a7d8b.jpg"
+                  alt="Quantum Gadgets — Innovative, Smart, Durable"
+                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[198%] max-w-none h-auto select-none"
+                />
               </span>
-              <p className="text-xs text-[#667085] mt-0.5">Store Operations Console</p>
+              <p className="text-xs text-[#667085] mt-1">Store Operations Console</p>
             </div>
             <div className="w-10 h-10 rounded-xl bg-[#050B18] text-white flex items-center justify-center">
               <Lock className="w-4 h-4" />
@@ -700,9 +704,9 @@ export function AdminDashboard() {
             setTab('overview');
             setSidebarOpen(false);
           }}
-          className="font-display text-lg font-bold tracking-tight text-white whitespace-nowrap"
+          className="font-display text-base font-bold tracking-tight text-white whitespace-nowrap"
         >
-          Gizmo<span className="text-[#2563EB]">Hub</span>
+          Quantum <span className="text-[#60A5FA]">Gadgets</span>
           <span className="ml-2 text-xs font-normal text-[#98A2B3]">Admin</span>
         </a>
         <button
@@ -1178,7 +1182,7 @@ export function AdminDashboard() {
                       No products in your Supabase catalog yet
                     </h2>
                     <p className="text-xs text-[#667085]">
-                      Your connected <span className="font-mono">public.products</span> table currently has 0 rows. Add a product manually or import the 8 GizmoHub starter gadgets and 4 categories.
+                      Your connected <span className="font-mono">public.products</span> table currently has 0 rows. Add a product manually or import the 8 Quantum Gadgets starter gadgets and 4 categories.
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
@@ -1188,7 +1192,7 @@ export function AdminDashboard() {
                       disabled={seedingCatalog}
                       className="h-10 px-4 rounded-lg bg-[#050B18] text-white text-xs font-semibold hover:bg-[#101828] disabled:opacity-60"
                     >
-                      {seedingCatalog ? 'Importing Starter Catalog...' : 'Import Starter GizmoHub Catalog'}
+                      {seedingCatalog ? 'Importing Starter Catalog...' : 'Import Starter Quantum Gadgets Catalog'}
                     </button>
                     <button
                       type="button"
@@ -1426,7 +1430,7 @@ export function AdminDashboard() {
                     disabled={seedingCatalog}
                     className="h-9 px-4 rounded-lg bg-[#050B18] text-white text-xs font-semibold hover:bg-[#101828] disabled:opacity-60"
                   >
-                    {seedingCatalog ? 'Importing...' : 'Import Starter GizmoHub Catalog'}
+                    {seedingCatalog ? 'Importing...' : 'Import Starter Quantum Gadgets Catalog'}
                   </button>
                 </div>
               ) : (

@@ -72,7 +72,7 @@ async function resolveOptionalUser(req: AuthedRequest, _res: Response, next: Nex
           email: data.user.email ?? '',
           full_name:
             (data.user.user_metadata?.full_name as string) ??
-            (isAdmin ? 'GizmoHub Store Admin' : ''),
+            (isAdmin ? 'Quantum Gadgets Store Admin' : ''),
           phone: (data.user.user_metadata?.phone as string) ?? '',
           country: '',
           city: '',
@@ -254,7 +254,7 @@ async function startServer() {
       return res.status(400).json({ error: 'Please enter a valid email address.' });
     }
     fallbackStore.subscribeNewsletter(parsed.data.email);
-    res.json({ ok: true, message: 'Subscribed to GizmoHub updates.' });
+    res.json({ ok: true, message: 'Subscribed to Quantum Gadgets updates.' });
   });
 
   app.post('/api/contact', (req, res) => {
@@ -569,7 +569,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`GizmoHub server running on http://localhost:${PORT}`);
+    console.log(`Quantum Gadgets server running on http://localhost:${PORT}`);
   });
 }
 

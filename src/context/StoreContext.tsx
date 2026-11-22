@@ -71,18 +71,18 @@ interface StoreContextValue {
 }
 
 const DEFAULT_SETTINGS: StoreSettings = {
-  store_name: 'GizmoHub',
+  store_name: 'Quantum Gadgets',
   currency: 'USD',
   cod_enabled: true,
   free_shipping_threshold: 150,
   default_low_stock_threshold: 5,
-  support_email: 'support@gizmohub.store',
+  support_email: 'support@quantumgadgets.store',
   support_phone: '+1 (800) 555-0194',
 };
 
-const CART_STORAGE_KEY = 'gizmohub_cart_v1';
-const TOKEN_STORAGE_KEY = 'gizmohub_auth_token_v1';
-const LAST_ORDER_KEY = 'gizmohub_last_order_v1';
+const CART_STORAGE_KEY = 'quantum_gadgets_cart_v1';
+const TOKEN_STORAGE_KEY = 'quantum_gadgets_auth_token_v1';
+const LAST_ORDER_KEY = 'quantum_gadgets_last_order_v1';
 
 const StoreContext = createContext<StoreContextValue | null>(null);
 

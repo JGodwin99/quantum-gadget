@@ -243,11 +243,11 @@ export function AuthModal() {
           <div className="mt-5 pt-4 border-t border-[#EAECF0] text-xs text-[#667085] space-y-1.5">
             <p className="font-semibold text-[#344054]">Preview Test Account</p>
             <div className="flex items-center justify-between">
-              <span>Customer: customer@gizmohub.store</span>
+              <span>Customer: customer@quantumgadgets.store</span>
               <button
                 type="button"
                 onClick={() => {
-                  setEmail('customer@gizmohub.store');
+                  setEmail('customer@quantumgadgets.store');
                   setPassword('CustomerDemo!2026');
                 }}
                 className="text-[#155EEF] font-semibold hover:underline"

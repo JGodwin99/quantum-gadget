@@ -148,7 +148,7 @@ export class SupabaseStore {
       full_name:
         (p.full_name as string) ||
         (u.user_metadata?.full_name as string) ||
-        (isAuthorizedAdmin ? 'GizmoHub Store Admin' : ''),
+        (isAuthorizedAdmin ? 'Quantum Gadgets Store Admin' : ''),
       phone: (p.phone as string) || (u.user_metadata?.phone as string) || '',
       country: '',
       city: '',
@@ -165,7 +165,7 @@ export class SupabaseStore {
     }
     const row = data[0] as Record<string, unknown>;
     return {
-      store_name: (row.store_name as string) ?? 'GizmoHub',
+      store_name: (row.store_name as string) ?? 'Quantum Gadgets',
       currency: (row.currency as string) ?? 'USD',
       cod_enabled: row.cod_enabled !== undefined ? Boolean(row.cod_enabled) : true,
       free_shipping_threshold:
@@ -173,7 +173,7 @@ export class SupabaseStore {
           ? Number(row.free_shipping_threshold)
           : 150,
       default_low_stock_threshold: Number(row.default_low_stock_threshold ?? 5),
-      support_email: (row.support_email as string) ?? 'support@gizmohub.store',
+      support_email: (row.support_email as string) ?? 'support@quantumgadgets.store',
       support_phone: (row.support_phone as string) ?? '+1 (800) 555-0194',
     };
   }
@@ -258,7 +258,7 @@ export class SupabaseStore {
           id: String(r.id),
           name: String(r.name ?? 'Product'),
           slug: String(r.slug ?? r.id),
-          brand: String(r.brand ?? 'GizmoHub'),
+          brand: String(r.brand ?? 'Quantum Gadgets'),
           category_id: categoryId,
           category_name: categoryId ? catMap.get(categoryId) ?? 'Gadgets' : 'Gadgets',
           description: String(r.description ?? ''),
@@ -794,7 +794,7 @@ export class SupabaseStore {
         name: input.name,
         slug,
         sku,
-        brand: input.brand ?? 'GizmoHub',
+        brand: input.brand ?? 'Quantum Gadgets',
         category_id: input.category_id || null,
         description: input.description ?? '',
         price: sellingPrice,

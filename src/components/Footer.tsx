@@ -32,9 +32,16 @@ export function Footer() {
                 e.preventDefault();
                 navigate('/');
               }}
-              className="font-display text-2xl font-bold tracking-tight text-white inline-block"
+              aria-label="Quantum Gadgets home"
+              className="inline-flex items-center bg-white rounded-lg px-2.5 py-1.5"
             >
-              Gizmo<span className="text-[#2563EB]">Hub</span>
+              <span className="relative block overflow-hidden h-8 w-[164px]">
+                <img
+                  src="/assets/aistudio/Quantum_Gadgets_copy_506a7d8b.jpg"
+                  alt="Quantum Gadgets — Innovative, Smart, Durable"
+                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[198%] max-w-none h-auto select-none"
+                />
+              </span>
             </a>
             <p className="text-sm text-[#98A2B3] max-w-sm leading-relaxed">
               Modern technology gadgets, audio engineering, titanium wearables, and workspace accessories delivered directly to your door.
@@ -97,7 +104,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#98A2B3]">
-          <p>© {new Date().getFullYear()} GizmoHub Electronics Retail. All rights reserved. Prices in USD.</p>
+          <p>© {new Date().getFullYear()} Quantum Gadgets Electronics Retail. All rights reserved. Prices in USD.</p>
           <div className="flex items-center gap-6">
             <a
               href="https://instagram.com"

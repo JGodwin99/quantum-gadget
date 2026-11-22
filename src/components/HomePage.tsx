@@ -70,7 +70,7 @@ export function HomePage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? 'Subscription failed.');
       setNewsletterStatus('success');
-      setNewsletterMsg('You are subscribed to GizmoHub updates and new arrivals.');
+      setNewsletterMsg('You are subscribed to Quantum Gadgets updates and new arrivals.');
       setNewsletterEmail('');
     } catch (err) {
       setNewsletterStatus('error');
@@ -86,7 +86,7 @@ export function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
               <p className="text-xs font-semibold uppercase tracking-widest text-[#60A5FA]">
-                GizmoHub Retail · Cash on Delivery
+                Quantum Gadgets Retail · Cash on Delivery
               </p>
               <h1
                 className="font-display font-bold text-white tracking-tight text-balance"
@@ -193,7 +193,7 @@ export function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between gap-4 mb-8">
             <div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#101828] tracking-tight">
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#101828] tracking-tight">
                 Shop by Category
               </h2>
               <p className="mt-1.5 text-sm text-[#667085]">

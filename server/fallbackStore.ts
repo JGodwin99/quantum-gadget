@@ -35,7 +35,7 @@ interface FallbackState {
 }
 
 function hashPassword(password: string): string {
-  return crypto.createHash('sha256').update(`gizmohub-salt:${password}`).digest('hex');
+  return crypto.createHash('sha256').update(`quantum-gadgets-salt:${password}`).digest('hex');
 }
 
 const now = Date.now();
@@ -43,12 +43,12 @@ const daysAgo = (d: number) => new Date(now - d * 86400_000).toISOString();
 
 const state: FallbackState = {
   storeSettings: {
-    store_name: 'GizmoHub',
+    store_name: 'Quantum Gadgets',
     currency: 'USD',
     cod_enabled: true,
     free_shipping_threshold: 150,
     default_low_stock_threshold: 5,
-    support_email: 'support@gizmohub.store',
+    support_email: 'support@quantumgadgets.store',
     support_phone: '+1 (800) 555-0194',
   },
   categories: [
@@ -348,7 +348,7 @@ const state: FallbackState = {
       user_id: 'user-customer-1',
       customer_name: 'Marcus Vance',
       customer_phone: '+14155550142',
-      customer_email: 'customer@gizmohub.store',
+      customer_email: 'customer@quantumgadgets.store',
       country: 'United States',
       city: 'New York',
       delivery_address: '420 Lexington Ave, Suite 14B',
@@ -438,7 +438,7 @@ const state: FallbackState = {
       user_id: 'user-customer-1',
       customer_name: 'Marcus Vance',
       customer_phone: '+14155550142',
-      customer_email: 'customer@gizmohub.store',
+      customer_email: 'customer@quantumgadgets.store',
       country: 'United States',
       city: 'New York',
       delivery_address: '420 Lexington Ave, Suite 14B',
@@ -477,7 +477,7 @@ const state: FallbackState = {
       new_quantity: 20,
       movement_type: 'restock',
       reason: 'Initial warehouse intake',
-      created_by: 'admin@gizmohub.store',
+      created_by: 'admin@quantumgadgets.store',
       created_at: daysAgo(45),
     },
     {
@@ -511,7 +511,7 @@ const state: FallbackState = {
     {
       id: '42a4a551-693b-4961-a48d-20c96f02d5ce',
       email: 'godtime1999@gmail.com',
-      full_name: 'GizmoHub Store Admin',
+      full_name: 'Quantum Gadgets Store Admin',
       phone: '+18005550194',
       country: 'United States',
       city: 'New York',
@@ -522,7 +522,7 @@ const state: FallbackState = {
     },
     {
       id: 'user-customer-1',
-      email: 'customer@gizmohub.store',
+      email: 'customer@quantumgadgets.store',
       full_name: 'Marcus Vance',
       phone: '+14155550142',
       country: 'United States',
@@ -956,7 +956,7 @@ export const fallbackStore = {
       id,
       name,
       slug,
-      brand: (input.brand ?? 'GizmoHub').trim(),
+      brand: (input.brand ?? 'Quantum Gadgets').trim(),
       category_id: input.category_id ?? state.categories[0]?.id ?? null,
       description: (input.description ?? '').trim(),
       price: Number(input.price ?? 0),
