@@ -12,7 +12,7 @@ import type { CustomerProfile, SupabaseSchemaInfo } from './src/types/store.ts';
 dotenv.config();
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const PORT = 3000;
+const PORT = Number(process.env.PORT || 3000);
 
 const SUPABASE_URL =
   process.env.NEXT_PUBLIC_SUPABASE_URL ||
