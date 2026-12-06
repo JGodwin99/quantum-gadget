@@ -138,7 +138,7 @@ const trackOrderSchema = z.object({
   phone: z.string().trim().min(7, 'Phone number is required').max(30),
 });
 
-async function startServer() {
+async function createApp() {
   const app = express();
   app.use(express.json({ limit: '6mb' }));
 
@@ -553,7 +553,7 @@ async function startServer() {
     }
   });
 
-  // Vite Dev Middleware vs Static Production Build
+  // Local development: let Vite handle the frontend and hot-module replacement.
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({
       server: { middlewareMode: true },
@@ -561,16 +561,34 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
-    const distPath = path.join(__dirname, 'dist');
-    app.use(express.static(distPath));
+    // Production build location:
+    // - Vercel deployment: Vite is configured to build into /public.
+    // - Local production run: Vite's default build directory is /dist.
+    const clientBuildPath = path.join(__dirname, process.env.VERCEL === '1' ? 'public' : 'dist');
+
+    // Vercel serves files in /public through its static CDN. Express static
+    // middleware is retained only for running the production server locally.
+    if (process.env.VERCEL !== '1') {
+      app.use(express.static(clientBuildPath));
+    }
+
+    // Send the SPA entry point for frontend routes such as /, /account and /admin.
     app.get('*', (_req, res) => {
-      res.sendFile(path.join(distPath, 'index.html'));
+      res.sendFile(path.join(clientBuildPath, 'index.html'));
     });
   }
 
+  return app;
+}
+
+// Vercel imports this default Express app as the serverless function handler.
+// Awaiting createApp ensures all middleware and routes are registered first.
+const app = await createApp();
+export default app;
+
+// Keep the normal HTTP listener for local development only.
+if (process.env.VERCEL !== '1') {
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`Quantum Gadgets server running on http://localhost:${PORT}`);
   });
 }
-
-startServer();
